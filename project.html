@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediFind | Medicine & Pharmacy Finder</title>
+
+<style>
+:root {
+    --navy: #102A43;
+    --navy-light: #243F5A;
+    --teal: #0D9488;
+    --teal-dark: #0F766E;1
+    --teal-light: #CCFBF1;
+    --bg: #F4F7FB;
+    --white: #FFFFFF;
+    --text: #243447;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --green: #15803D;
+    --green-bg : #DCFCE7;
+    --orange: #B45309;
+    --orange-bg: #FEF3C7;
+    --red: #B91C1C;
+    --red-bg: #FEE2E2;
+    --shadow: 0 8px 25px rgba(16,42,67,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid #5EEAD4;
+    outline-offset: 3px;
+}
+
+/* Navigation */
+header {
+    background: var(--white);
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--teal);
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    animation: pulse 3s infinite;
+}
+
+.logo h1 {
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.logo small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.header-tag {
+    color: var(--teal-dark);
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(130deg, #102A43 0%, #174B63 55%, #0D9488 100%);
+    color: white;
+    text-align: center;
+    padding: 72px 20px 85px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.hero::before {
+    width: 320px;
+    height: 320px;
+    top: -170px;
+    right: -70px;
+}
+
+.hero::after {
+    width: 420px;
+    height: 420px;
+    bottom: -300px;
+    left: -100px;
+}
+
+.eyebrow {
+    color: #99F6E4;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    animation: fadeDown .7s both;
+}
+
+.hero h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    animation: fadeUp .8s .1s both;
+}
+
+.hero h2 span {
+    color: #5EEAD4;
+}
+
+.hero p {
+    max-width: 630px;
+    margin: 0 auto 28px;
+    color: #DCEAF4;
+    animation: fadeUp .8s .2s both;
+}
+
+.search-wrap {
+    max-width: 740px;
+    margin: auto;
+    position: relative;
+    text-align: left;
+    animation: fadeUp .8s .3s both;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border-radius: 15px;
+    padding: 9px 10px 9px 18px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.18);
+    transition: box-shadow .25s, transform .25s;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 0 4px rgba(94,234,212,.3),
+                0 15px 45px rgba(0,0,0,.18);
+    transform: translateY(-2px);
+}
+
+.search-symbol {
+    font-size: 24px;
+    color: var(--teal);
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: var(--navy);
+    padding: 10px 0;
+    background: transparent;
+}
+
+.search-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 23px;
+    background: var(--teal);
+    color: white;
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+
+.search-btn:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+}
+
+.hero-tip {
+    color: #DCEAF4;
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+/* Autocomplete */
+.suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    right: 0;
+    background: white;
+    color: var(--text);
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: white;
+    text-align: left;
+    color: var(--navy);
+}
+
+.suggestion:last-child {
+    border-bottom: none;
+}
+
+.suggestion:hover {
+    background: #F0FDFA;
+}
+
+.suggestion small {
+    display: block;
+    color: var(--muted);
+}
+
+/* Main layout */
+main {
+    max-width: 1240px;
+    padding: 0 24px;
+    margin: 0 auto 55px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: -36px;
+    position: relative;
+}
+
+.stat {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    animation: fadeUp .7s both;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.stat:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.stat:nth-child(3) {
+    animation-delay: .24s;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(16,42,67,.12);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #CCFBF1;
+    color: var(--teal-dark);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.stat h3 {
+    color: var(--navy);
+    font-size: 26px;
+    margin-top: 9px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Sections */
+.section {
+    margin-top: 44px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+select {
+    max-width: 100%;
+    padding: 10px 13px;
+    background: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    color: var(--navy);
+}
+
+/* Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.card {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(16,42,67,.035);
+    animation: cardIn .45s both;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #99F6E4;
+    box-shadow: 0 16px 30px rgba(16,42,67,.10);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+}
+
+.medicine-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    background: #CCFBF1;
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 14px;
+    transition: transform .25s;
+}
+
+.card:hover .medicine-icon {
+    transform: rotate(-7deg) scale(1.07);
+}
+
+.card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 25px;
+    background: #E0F2FE;
+    color: #075985;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: normal;
+}
+
+.details {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 16px 0;
+    padding: 12px 0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.detail-row span:first-child {
+    color: var(--muted);
+}
+
+.detail-row span:last-child {
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.price {
+    color: var(--teal-dark);
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.price small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.card-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.card-buttons button {
+    flex: 1;
+    min-width: 110px;
+}
+
+.primary-btn,
+.secondary-btn,
+.full-btn {
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-weight: 650;
+    transition: background .2s, transform .2s;
+}
+
+.primary-btn,
+.full-btn {
+    border: none;
+    background: var(--teal);
+    color: white;
+}
+
+.primary-btn:hover,
+.full-btn:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--teal-dark);
+    border: 1px solid #99F6E4;
+}
+
+.secondary-btn:hover {
+    background: #F0FDFA;
+    transform: translateY(-2px);
+}
+
+/* Generic alternatives */
+.saving-box {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #166534;
+    border-radius: 11px;
+    padding: 13px;
+    margin: 13px 0;
+    font-size: 13px;
+    animation: fadeUp .45s both;
+}
+
+.saving-box strong {
+    font-size: 21px;
+}
+
+/* Pharmacy stock labels */
+.stock {
+    display: inline-block;
+    border-radius: 25px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 750;
+    animation: badgeIn .3s both;
+}
+
+.in-stock {
+    color: var(--green);
+    background: var(--green-bg);
+}
+
+.low-stock {
+    color: var(--orange);
+    background: var(--orange-bg);
+}
+
+.out-stock {
+    color: var(--red);
+    background: var(--red-bg);
+}
+
+.pharmacy-address {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.call-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+/* Empty states and notice */
+.empty {
+    grid-column: 1 / -1;
+    background: white;
+    border: 1px dashed #CBD5E1;
+    border-radius: 15px;
+    text-align: center;
+    padding: 35px 18px;
+    color: var(--muted);
+    animation: fadeUp .35s both;
+}
+
+.empty strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.notice {
+    margin-top: 38px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    color: #9A3412;
+    padding: 18px;
+    border-radius: 13px;
+    font-size: 13px;
+}
+
+footer {
+    background: var(--navy);
+    color: #DCEAF4;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+footer strong {
+    color: white;
+    font-size: 20px;
+}
+
+footer p {
+    margin-top: 5px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes badgeIn {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    header {
+        padding: 15px 4%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 13px 16px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+
+    .header-tag {
+        display: none;
+    }
+
+    .hero {
+        padding: 50px 16px 65px;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-box input {
+        flex: 1;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    main {
+        padding: 0 14px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat {
+        padding: 13px 10px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .stat h3 {
+        font-size: 21px;
+    }
+
+    .stat p {
+        font-size: 11px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .filters,
+    .filters select {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <div>
+            <h1>MediFind</h1>
+            <small>Neighborhood Pharmacy Finder</small>
+        </div>
+    </div>
+    <div class="header-tag">💚 Smarter medicine search</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Your local medicine assistant</div>
+    <h2>Find medicines.<br><span>Compare prices. Save time.</span></h2>
+    <p>
+        Search medicines by brand or ingredient, compare sample generic
+        prices and explore pharmacy stock information.
+    </p>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <span class="search-symbol">⌕</span>
+            <input id="searchInput" type="search"
+                placeholder="Try Paracare, Paracetamol..."
+                autocomplete="off" aria-label="Search medicines">
+            <button class="search-btn" onclick="searchMedicines()">
+                Search
+            </button>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <div class="hero-tip">
+        ✦ Search by brand name, active ingredient or health category
+    </div>
+</section>
+
+<main>
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">💊</div>
+            <h3 id="medicineCount">0</h3>
+            <p>Sample medicines</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🏪</div>
+            <h3 id="pharmacyCount">0</h3>
+            <p>Sample pharmacies</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">₹</div>
+            <h3>Compare</h3>
+            <p>Sample price savings</p>
+        </div>
+    </section>
+
+    <section class="section" id="medicines">
+        <div class="section-heading">
+            <div>
+                <h2>Explore Medicines</h2>
+                <p>View medicine details and compare prices.</p>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter" aria-label="Filter category">
+                    <option value="">All categories</option>
+                    <option value="Pain Relief">Pain relief</option>
+                    <option value="Acidity">Acidity</option>
+                    <option value="Allergy">Allergy</option>
+                    <option value="Supplement">Supplement</option>
+                </select>
+                <button class="secondary-btn" onclick="clearAll()">
+                    Reset
+                </button>
+            </div>
+        </div>
+        <div id="medicineResults" class="grid"></div>
+    </section>
+
+    <section class="section" id="generics">
+        <div class="section-heading">
+            <div>
+                <h2>🌿 Affordable Alternatives</h2>
+                <p>Compare demonstration prices for your selected medicine.</p>
+            </div>
+        </div>
+        <div id="genericResults" class="grid">
+            <div class="empty">
+                <strong>Your price comparison will appear here</strong>
+                Choose a medicine and select “Compare prices”.
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pharmacies">
+        <div class="section-heading">
+            <div>
+                <h2>🏪 Pharmacy Directory</h2>
+                <p>Explore sample pharmacies and their listed stock status.</p>
+            </div>
+            <select id="stockFilter" aria-label="Filter pharmacy stock">
+                <option value="">All stock statuses</option>
+                <option value="Available">In stock</option>
+                <option value="Low Stock">Low stock</option>
+                <option value="Out of Stock">Out of stock</option>
+            </select>
+        </div>
+        <div id="pharmacyResults" class="grid"></div>
+    </section>
+
+    <div class="notice">
+        <strong>⚠ Demonstration only:</strong>
+        Medicine prices, generic alternatives, pharmacy addresses, phone
+        numbers and stock statuses below are sample data. They are not live
+        pharmacy information. Check availability and price directly with a
+        pharmacy. Ask a qualified pharmacist before changing medicines.
+    </div>
+</main>
+
+<footer>
+    <strong>✚ MediFind</strong>
+    <p>Neighborhood Pharmacy Medicine Stock &amp; Price Finder</p>
+    <p>Created using HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+const medicines = [
+    {
+        id: 1,
+        brand: "Paracare",
+        salt: "Paracetamol",
+        category: "Pain Relief",
+        manufacturer: "Demo Pharma A",
+        strength: "500 mg",
+        packaging: "Strip of 10",
+        mrp: 25,
+        generic: [
+            { name: "Paracetamol Generic A", price: 12 },
+            { name: "Paracetamol Generic B", price: 15 }
+        ]
+    },
+    {
+        id: 2,
+        brand: "AcidEase",
+        salt: "Omeprazole",
+        category: "Acidity",
+        manufacturer: "Demo Pharma B",
+        strength: "20 mg",
+        packaging: "Strip of 10",
+        mrp: 60,
+        generic: [
+            { name: "Omeprazole Generic A", price: 35 },
+            { name: "Omeprazole Generic B", price: 42 }
+        ]
+    },
+    {
+        id: 3,
+        brand: "AllerCare",
+        salt: "Cetirizine",
+        category: "Allergy",
+        manufacturer: "Demo Pharma C",
+        strength: "10 mg",
+        packaging: "Strip of 10",
+        mrp: 30,
+        generic: [
+            { name: "Cetirizine Generic A", price: 14 },
+            { name: "Cetirizine Generic B", price: 18 }
+        ]
+    },
+    {
+        id: 4,
+        brand: "VitaPlus",
+        salt: "Vitamin C",
+        category: "Supplement",
+        manufacturer: "Demo Pharma D",
+        strength: "500 mg",
+        packaging: "Strip of 10",
+        mrp: 80,
+        generic: [
+            { name: "Vitamin C Generic A", price: 50 },
+            { name: "Vitamin C Generic B", price: 60 }
+        ]
+    },
+    {
+        id: 5,
+        brand: "PainRelief",
+        salt: "Ibuprofen",
+        category: "Pain Relief",
+        manufacturer: "Demo Pharma E",
+        strength: "200 mg",
+        packaging: "Strip of 10",
+        mrp: 40,
+        generic: [
+            { name: "Ibuprofen Generic A", price: 24 },
+            { name: "Ibuprofen Generic B", price: 30 }
+        ]
+    }
+];
+
+const pharmacies = [
+    {
+        name: "City Care Pharmacy",
+        address: "12 Main Market Road",
+        phone: "9876500001",
+        stock: {1:"Available",2:"Available",3:"Low Stock",4:"Available",5:"Out of Stock"}
+    },
+    {
+        name: "Health First Chemist",
+        address: "25 College Road",
+        phone: "9876500002",
+        stock: {1:"Low Stock",2:"Out of Stock",3:"Available",4:"Out of Stock",5:"Available"}
+    },
+    {
+        name: "Community Medical Store",
+        address: "8 Station Road",
+        phone: "9876500003",
+        stock: {1:"Out of Stock",2:"Available",3:"Available",4:"Low Stock",5:"Out of Stock"}
+    },
+    {
+        name: "Wellness Pharmacy",
+        address: "41 Green Park Street",
+        phone: "9876500004",
+        stock: {1:"Available",2:"Low Stock",3:"Available",4:"Available",5:"Available"}
+    }
+];
+
+let selectedMedicine = null;
+
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const stockFilter = document.getElementById("stockFilter");
+const suggestions = document.getElementById("suggestions");
+
+document.getElementById("medicineCount").textContent = medicines.length;
+document.getElementById("pharmacyCount").textContent = pharmacies.length;
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getMatches() {
+    const query = searchInput.value.trim().toLowerCase();
+    const category = categoryFilter.value;
+
+    return medicines.filter(m => {
+        const textMatch =
+            m.brand.toLowerCase().includes(query) ||
+            m.salt.toLowerCase().includes(query) ||
+            m.category.toLowerCase().includes(query);
+
+        return textMatch && (!category || m.category === category);
+    });
+}
+
+function renderMedicines() {
+    const results = getMatches();
+    const container = document.getElementById("medicineResults");
+
+    if (!results.length) {
+        container.innerHTML = `
+            <div class="empty">
+                <strong>No medicines found</strong>
+                Try another medicine name, ingredient or category.
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = results.map(m => `
+        <article class="card">
+            <div class="card-top">
+                <div>
+                    <div class="medicine-icon">💊</div>
+                    <h3>${escapeHTML(m.brand)}</h3>
+                    <p class="muted">${escapeHTML(m.salt)}</p>
+                </div>
+                <span class="tag">${escapeHTML(m.category)}</span>
+            </div>
+
+            <div class="details">
+                <div class="detail-row">
+                    <span>Manufacturer</span>
+                    <span>${escapeHTML(m.manufacturer)}</span>
+                </div>
+                <div class="detail-row">
+                    <span>Strength</span>
+                    <span>${escapeHTML(m.strength)}</span>
+                </div>
+                <div class="detail-row">
+                    <span>Packaging</span>
+                    <span>${escapeHTML(m.packaging)}</span>
+                </div>
+            </div>
+
+            <div class="price-row">
+                <div class="price">
+                    ₹${m.mrp.toFixed(2)}
+                    <small>Sample MRP per pack</small>
+                </div>
+            </div>
+
+            <div class="card-buttons">
+                <button class="full-btn" onclick="showGenerics(${m.id})">
+                    Compare prices
+                </button>
+                <button class="secondary-btn" onclick="showPharmacies(${m.id})">
+                    Find shops
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function renderSuggestions() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) {
+        suggestions.style.display = "none";
+        suggestions.innerHTML = "";
+        return;
+    }
+
+    const matches = medicines.filter(m =>
+        m.brand.toLowerCase().includes(query) ||
+        m.salt.toLowerCase().includes(query) ||
+        m.category.toLowerCase().includes(query)
+    ).slice(0, 5);
+
+    if (!matches.length) {
+        suggestions.innerHTML = `
+            <div class="suggestion">No matching medicines found</div>`;
+        suggestions.style.display = "block";
+        return;
+    }
+
+    suggestions.innerHTML = matches.map(m => `
+        <button class="suggestion" data-id="${m.id}">
+            <span>
+                <strong>${escapeHTML(m.brand)}</strong>
+                <small>${escapeHTML(m.salt)} · ${escapeHTML(m.category)}</small>
+            </span>
+            <span>₹${m.mrp.toFixed(2)} →</span>
+        </button>
+    `).join("");
+
+    suggestions.style.display = "block";
+}
+
+suggestions.addEventListener("click", event => {
+    const button = event.target.closest("button[data-id]");
+    if (!button) return;
+
+    const medicine = medicines.find(m => m.id === Number(button.dataset.id));
+    if (!medicine) return;
+
+    searchInput.value = medicine.brand;
+    categoryFilter.value = "";
+    suggestions.style.display = "none";
+    renderMedicines();
+});
+
+searchInput.addEventListener("input", () => {
+    renderSuggestions();
+    renderMedicines();
+});
+
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        searchMedicines();
+    }
+    if (event.key === "Escape") {
+        suggestions.style.display = "none";
+    }
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-wrap")) {
+        suggestions.style.display = "none";
+    }
+});
+
+function searchMedicines() {
+    suggestions.style.display = "none";
+    renderMedicines();
+    document.getElementById("medicines").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+categoryFilter.addEventListener("change", renderMedicines);
+
+function showGenerics(id) {
+    const medicine = medicines.find(m => m.id === id);
+    if (!medicine) return;
+
+    selectedMedicine = id;
+
+    const container = document.getElementById("genericResults");
+
+    container.innerHTML = medicine.generic.map(g => {
+        const savings = ((medicine.mrp - g.price) / medicine.mrp * 100).toFixed(1);
+        const difference = (medicine.mrp - g.price).toFixed(2);
+
+        return `
+            <article class="card">
+                <div class="medicine-icon">🌿</div>
+                <span class="tag">Sample comparison</span>
+                <h3 style="margin-top:12px">${escapeHTML(g.name)}</h3>
+                <p class="muted">Reference: ${escapeHTML(medicine.brand)}</p>
+                <p class="muted">Ingredient: ${escapeHTML(medicine.salt)}</p>
+
+                <div class="details">
+                    <div class="detail-row">
+                        <span>Reference MRP</span>
+                        <span>₹${medicine.mrp.toFixed(2)}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Alternative price</span>
+                        <span>₹${g.price.toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <div class="saving-box">
+                    <strong>${savings}% lower</strong><br>
+                    Sample difference: ₹${difference} per pack
+                </div>
+
+                <p class="muted">
+                    Confirm the ingredient, strength and dosage form with a
+                    qualified pharmacist before switching medicines.
+                </p>
+            </article>`;
+    }).join("");
+
+    document.getElementById("generics").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showPharmacies(id) {
+    selectedMedicine = id;
+    stockFilter.value = "";
+    renderPharmacies();
+
+    document.getElementById("pharmacies").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function renderPharmacies() {
+    const container = document.getElementById("pharmacyResults");
+    const filter = stockFilter.value;
+
+    const results = pharmacies.filter(p => {
+        const status = selectedMedicine === null
+            ? null
+            : p.stock[selectedMedicine];
+
+        return !filter || (
+            selectedMedicine === null
+                ? Object.values(p.stock).includes(filter)
+                : status === filter
+        );
+    });
+
+    if (!results.length) {
+        container.innerHTML = `
+            <div class="empty">
+                <strong>No matching pharmacies</strong>
+                Try another stock filter or medicine.
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = results.map(p => {
+        const status = selectedMedicine === null ? null : p.stock[selectedMedicine];
+
+        const classes = {
+            "Available": "in-stock",
+            "Low Stock": "low-stock",
+            "Out of Stock": "out-stock"
+        };
+
+        const statusHTML = status
+            ? `<span class="stock ${classes[status]}">${status}</span>`
+            : `<span class="tag">Multiple medicines listed</span>`;
+
+        return `
+            <article class="card">
+                <div class="medicine-icon">🏪</div>
+                <h3>${escapeHTML(p.name)}</h3>
+                <p class="pharmacy-address">📍 ${escapeHTML(p.address)}</p>
+
+                <div class="details">
+                    <div class="detail-row">
+                        <span>Phone</span>
+                        <span>${escapeHTML(p.phone)}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Stock status</span>
+                        <span>${statusHTML}</span>
+                    </div>
+                </div>
+
+                <a class="full-btn call-link" href="tel:${escapeHTML(p.phone)}">
+                    ☎ Call pharmacy
+                </a>
+            </article>`;
+    }).join("");
+}
+
+stockFilter.addEventListener("change", renderPharmacies);
+
+function clearAll() {
+    searchInput.value = "";
+    categoryFilter.value = "";
+    stockFilter.value = "";
+    selectedMedicine = null;
+    suggestions.style.display = "none";
+
+    document.getElementById("genericResults").innerHTML = `
+        <div class="empty">
+            <strong>Your price comparison will appear here</strong>
+            Choose a medicine and select “Compare prices”.
+        </div>`;
+
+    renderMedicines();
+    renderPharmacies();
+}
+
+renderMedicines();
+renderPharmacies();
+</script>
